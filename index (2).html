@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>GreenSecure · design fluido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      background: #0a2e1a;
+    }
+
+    /* Gradiente verde brilhoso animado */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, #0f5a2a, #0a3b1a),
+                  linear-gradient(125deg, #0a3b1a, #1c6e3a, #2d9e4e, #4ade80, #22c55e, #15803d);
+      background-size: 200% 200%;
+      animation: verdeVivo 15s ease infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes verdeVivo {
+      0% { background-position: 0% 0%; filter: brightness(1) saturate(1.1); }
+      100% { background-position: 100% 100%; filter: brightness(1.05) saturate(1.2); }
+    }
+
+    /* Camada de brilho adicional */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 255, 200, 0.1) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 80%, rgba(100, 255, 150, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: brilhoSuave 6s infinite alternate;
+    }
+
+    @keyframes brilhoSuave {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.8; }
+    }
+
+    /* Card principal - glassmorphism refinado */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(10, 25, 15, 0.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 56px;
+      padding: 2rem 2rem;
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 200, 0.1) inset;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card:hover {
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(74, 222, 128, 0.3) inset;
+    }
+
+    /* Cabeçalho */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .icon-wrapper {
+      background: rgba(74, 222, 128, 0.2);
+      width: 52px;
+      height: 52px;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+
+    .header i {
+      font-size: 2rem;
+      color: #86efac;
+      filter: drop-shadow(0 0 8px #4ade80);
+    }
+
+    .header h1 {
+      font-weight: 700;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #e6f5e6, #bbf7d0, #86efac);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .sub {
+      font-size: 0.75rem;
+      margin-top: 4px;
+      color: #bbf7d0;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Display */
+    .display-container {
+      margin-bottom: 28px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 32px;
+      padding: 8px;
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .led-indicators {
+      position: absolute;
+      top: -14px;
+      right: 18px;
+      display: flex;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    .led {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1e3a2a;
+      box-shadow: 0 0 6px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,200,0.3);
+      transition: all 0.2s;
+    }
+
+    .led-verde.ativo {
+      background: #4ade80;
+      box-shadow: 0 0 18px #4ade80, 0 0 35px #4ade80;
+      animation: ledPulse 1s infinite;
+    }
+    .led-vermelho.ativo {
+      background: #ff5a5a;
+      box-shadow: 0 0 18px #ff5a5a, 0 0 35px #ff5a5a;
+      animation: ledPulse 0.8s infinite;
+    }
+    @keyframes ledPulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
+    #senha-display {
+      font-size: 2.6rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 18px 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 28px;
+      color: #e6f5e6;
+      letter-spacing: 10px;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', monospace;
+      transition: all 0.25s ease;
+      word-break: break-all;
+    }
+
+    #senha-display.correta {
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #0f5a2a, #2d9e4e, #6edc90);
+      background-size: 200% 200%;
+      animation: successGlow 1.5s ease, gradientShift 3s infinite;
+      text-shadow: 0 0 20px #4ade80;
+      color: white;
+    }
+
+    #senha-display.incorreta {
+      background: rgba(140, 40, 30, 0.8);
+      animation: shake 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      text-shadow: 0 0 8px #ff5a5a;
+    }
+
+    @keyframes successGlow {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+      100% { box-shadow: 0 0 0 12px rgba(74, 222, 128, 0); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-1px); }
+      20%, 80% { transform: translateX(2px); }
+      30%, 50%, 70% { transform: translateX(-4px); }
+      40%, 60% { transform: translateX(4px); }
+    }
+
+    /* Teclado */
+    #botoes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .botao {
+      background: rgba(20, 45, 30, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 40px;
+      height: 70px;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #d4f5e0;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .botao:active {
+      transform: scale(0.94);
+      background: #2a6e3a;
+      transition: 0.05s;
+    }
+
+    .botao.accent {
+      background: rgba(74, 222, 128, 0.3);
+      border-color: #86efac;
+    }
+    .botao.warning {
+      background: rgba(200, 80, 60, 0.35);
+      border-color: #ff8a6a;
+    }
+    .botao i { font-size: 1.4rem; margin-right: 6px; }
+
+    /* Rodapé e dicas */
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      color: #bbf7d0;
+      font-size: 0.7rem;
+      background: rgba(0,0,0,0.3);
+      padding: 8px 12px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .tip {
+      margin-top: 12px;
+      font-size: 0.7rem;
+      color: #c8e6d0;
+      text-align: center;
+      background: rgba(0,0,0,0.2);
+      padding: 6px 10px;
+      border-radius: 50px;
+      display: inline-block;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .timer-badge {
+      background: rgba(0,0,0,0.4);
+      border-radius: 30px;
+      padding: 4px 10px;
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: #86efac;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.5rem; border-radius: 40px; }
+      .botao { height: 60px; font-size: 1.6rem; }
+      #senha-display { font-size: 2rem; letter-spacing: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="icon-wrapper"><i class="fas fa-shield-alt"></i></div>
+      <div>
+        <h1>GreenSecure</h1>
+        <div class="sub"><i class="fas fa-leaf"></i> automação total · design fluido</div>
+      </div>
+    </div>
+
+    <div class="display-container">
+      <div class="led-indicators">
+        <div class="led led-verde" id="led-verde"></div>
+        <div class="led led-vermelho" id="led-vermelho"></div>
+      </div>
+      <div id="senha-display"></div>
+    </div>
+
+    <div id="botoes">
+      <button class="botao">1</button><button class="botao">2</button><button class="botao">3</button>
+      <button class="botao">4</button><button class="botao">5</button><button class="botao">6</button>
+      <button class="botao">7</button><button class="botao">8</button><button class="botao">9</button>
+      <button class="botao">0</button>
+      <button class="botao warning" id="limpar"><i class="fas fa-backspace"></i> Limpar</button>
+      <button class="botao accent" id="enviar"><i class="fas fa-arrow-right"></i> Enviar</button>
+    </div>
+
+    <div class="footer-note" id="footer-note">
+      <i class="fas fa-lock"></i> senha atual: <strong id="senha-atual">••••</strong>
+      <span class="timer-badge" id="timer-indicator">⌛ 20s</span>
+    </div>
+    <div class="tip">
+      <i class="fas fa-magic"></i> <strong>00</strong> ou <strong>11</strong> = nova senha &nbsp;|&nbsp; <strong>99</strong> = revelar atual
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Elementos
+      const display = document.getElementById('senha-display');
+      const ledVerde = document.getElementById('led-verde');
+      const ledVermelho = document.getElementById('led-vermelho');
+      const footerSpan = document.getElementById('senha-atual');
+      const timerSpan = document.getElementById('timer-indicator');
+      
+      let senhaDigitada = '';
+      let senhaCorreta = '1234';
+      let timeoutInatividade = null;
+      let contadorTimer = null;
+
+      // Funções auxiliares
+      function desligarLEDs() {
+        ledVerde.classList.remove('ativo');
+        ledVermelho.classList.remove('ativo');
+      }
+
+      function acenderLEDVerde() {
+        desligarLEDs();
+        ledVerde.classList.add('ativo');
+      }
+
+      function acenderLEDVermelho() {
+        desligarLEDs();
+        ledVermelho.classList.add('ativo');
+      }
+
+      function atualizarDisplay(mensagem = null, classe = '') {
+        display.classList.remove('correta', 'incorreta');
+        if (mensagem !== null) {
+          display.textContent = mensagem;
+          if (classe) display.classList.add(classe);
+        } else {
+          const mascara = senhaDigitada.replace(/./g, '●');
+          display.textContent = mascara || '';
+        }
+      }
+
+      function limparSenha(resetTimer = true) {
+        senhaDigitada = '';
+        atualizarDisplay();
+        desligarLEDs();
+        if (resetTimer) reiniciarTimerInatividade();
+      }
+
+      // Auto-limpeza após 20 segundos de inatividade
+      function reiniciarTimerInatividade() {
+        if (timeoutInatividade) clearTimeout(timeoutInatividade);
+        if (contadorTimer) clearInterval(contadorTimer);
+        let segundos = 20;
+        timerSpan.textContent = `⏱️ ${segundos}s`;
+        contadorTimer = setInterval(() => {
+          segundos--;
+          if (segundos <= 0) {
+            clearInterval(contadorTimer);
+            timerSpan.textContent = `⌛ 20s`;
+          } else {
+            timerSpan.textContent = `⏱️ ${segundos}s`;
+          }
+        }, 1000);
+        
+        timeoutInatividade = setTimeout(() => {
+          if (senhaDigitada !== '') {
+            limparSenha(false);
+            // feedback visual rápido
+            const original = display.textContent;
+            display.textContent = '⏳ limpeza auto';
+            setTimeout(() => {
+              if (display.textContent === '⏳ limpeza auto') atualizarDisplay();
+            }, 800);
+          }
+          if (contadorTimer) clearInterval(contadorTimer);
+          timerSpan.textContent = `⌛ 20s`;
+        }, 20000);
+      }
+
+      // Gerar nova senha (00 ou 11)
+      function gerarNovaSenha() {
+        const nova = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        senhaCorreta = nova;
+        footerSpan.textContent = '••••';
+        const footer = document.getElementById('footer-note');
+        const originalHtml = footer.innerHTML;
+        footer.innerHTML = `<i class="fas fa-sync-alt"></i> nova senha: <strong>${nova}</strong> · gerada!`;
+        setTimeout(() => {
+          footer.innerHTML = originalHtml;
+        }, 3000);
+        return nova;
+      }
+
+      // Revelar senha atual (99)
+      function revelarSenha() {
+        atualizarDisplay(`🔓 ${senhaCorreta}`, 'correta');
+        acenderLEDVerde();
+        setTimeout(() => {
+          if (display.textContent.includes(senhaCorreta)) limparSenha();
+        }, 3200);
+      }
+
+      // Lógica principal do Enviar
+      const enviarBtn = document.getElementById('enviar');
+      enviarBtn.addEventListener('click', () => {
+        // Códigos especiais
+        if (senhaDigitada === '99') {
+          revelarSenha();
+          limparSenha();
+          reiniciarTimerInatividade();
+          return;
+        }
+        if (senhaDigitada === '00' || senhaDigitada === '11') {
+          gerarNovaSenha();
+          atualizarDisplay('✨ nova senha ativada!', 'correta');
+          acenderLEDVerde();
+          limparSenha();
+          reiniciarTimerInatividade();
+          setTimeout(() => {
+            if (display.textContent.includes('nova senha')) limparSenha();
+          }, 2000);
+          return;
+        }
+        // Validação normal
+        if (senhaDigitada === senhaCorreta) {
+          acenderLEDVerde();
+          atualizarDisplay('✔ acesso concedido', 'correta');
+          setTimeout(() => limparSenha(), 2000);
+        } else {
+          acenderLEDVermelho();
+          atualizarDisplay('✘ acesso negado', 'incorreta');
+          setTimeout(() => {
+            if (display.classList.contains('incorreta')) {
+              atualizarDisplay();
+              desligarLEDs();
+            }
+          }, 1500);
+        }
+        reiniciarTimerInatividade();
+      });
+
+      // Botão limpar
+      document.getElementById('limpar').addEventListener('click', () => {
+        limparSenha();
+        reiniciarTimerInatividade();
+      });
+
+      // Adicionar números
+      document.querySelectorAll('.botao').forEach(btn => {
+        if (btn.id === 'limpar' || btn.id === 'enviar') return;
+        btn.addEventListener('click', () => {
+          const digito = btn.textContent.trim();
+          if (/^\d$/.test(digito)) {
+            senhaDigitada += digito;
+            atualizarDisplay();
+            desligarLEDs();
+            reiniciarTimerInatividade();
+          }
+        });
+      });
+
+      // Teclado físico
+      window.addEventListener('keydown', (e) => {
+        const key = e.key;
+        if (/^[0-9]$/.test(key)) {
+          senhaDigitada += key;
+          atualizarDisplay();
+          desligarLEDs();
+          reiniciarTimerInatividade();
+          e.preventDefault();
+        } else if (key === 'Enter') {
+          enviarBtn.click();
+          e.preventDefault();
+        } else if (key === 'Backspace' || key === 'Delete' || key === 'Escape') {
+          document.getElementById('limpar').click();
+          e.preventDefault();
+        }
+      });
+
+      // Inicialização
+      atualizarDisplay();
+      footerSpan.textContent = '••••';
+      reiniciarTimerInatividade();
+    })();
+  </script>
+</body>
+</html>
